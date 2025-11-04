@@ -166,7 +166,7 @@ function App(){
     <div>
       {/* Header shows remaining deck count so the prof can see state updates */}
       <div className="header">
-        <div className="title">Deck of Cards — Casino Felt Edition</div>
+        <div className="title">Deck of Cards | Casino Felt Edition</div>
         <div className="sub">({remaining} in deck)</div>
       </div>
 
