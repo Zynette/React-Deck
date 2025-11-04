@@ -1,0 +1,117 @@
+/* StAuth10244: I Antonette Petallo, 000900501 certify that this material is my original work. No other person's work has been used without due acknowledgement. I have not made my work available to anyone else.*/
+
+:root{
+  /* Distinct casino-felt theme */
+  --felt:#0a3d2c;
+  --felt2:#0e513a;
+  --chip:#f1f5f9;
+  --chip-ring:#e11d48;
+  --muted:#a7b2b8;
+  --ink:#101827;
+  --card:#fff;
+  --border:#123b2b;
+  --accent:#22c55e;
+  --accent-ink:#052814;
+  --danger:#ef4444;
+  --info:#3b82f6;
+  --pick:#60a5fa;
+}
+
+*{ box-sizing:border-box }
+html,body{ height:100% }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+  color:#eef6f1;
+  background:
+    radial-gradient(1000px 600px at 20% -10%, rgba(255,255,255,.06), transparent 60%),
+    linear-gradient(180deg, var(--felt2), var(--felt));
+  display:grid; place-items:start center; padding:28px 16px 64px;
+}
+
+.app{ width:min(1100px,100%) }
+
+/* Header */
+.header{ display:flex; gap:12px; align-items:flex-end; margin-bottom:12px }
+.title{ font-weight:800; letter-spacing:.3px; font-size:clamp(22px,3.5vw,36px) }
+.sub{ color:var(--muted); font-size:14px }
+
+/* Panel layout */
+.board{
+  display:grid;
+  grid-template-columns: 300px 1fr;
+  gap:16px;
+}
+@media (max-width: 880px){ .board{ grid-template-columns: 1fr } }
+
+.panel{
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.04));
+  padding:14px;
+}
+
+/* Buttons */
+.toolbar{ display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 20px }
+button{
+  appearance:none; cursor:pointer;
+  border-radius:12px; border:1px solid #174c39;
+  background:#0f3a2b; color:#dcfce7; padding:10px 14px; font-weight:700;
+  letter-spacing:.2px; transition:transform .04s ease, filter .15s ease, background .15s ease;
+}
+button:hover{ filter:brightness(1.15) }
+button:active{ transform:translateY(1px) }
+.accent{ background:var(--accent); color:var(--accent-ink); border-color:#166534 }
+.ghost{ background:transparent; color:#e2f7ec; border-color:#1a5c45 }
+.danger{ background:#3a1010; color:#fee2e2; border-color:#7f1d1d }
+.info{ background:#0b2a57; color:#dbeafe; border-color:#1d4ed8 }
+button[disabled]{ opacity:.55; cursor:not-allowed }
+
+/* Deck chip */
+.deckBox{
+  margin-top:6px; height:220px; display:grid; place-items:center; user-select:none;
+  border-radius:999px; aspect-ratio:1; justify-self:center;
+  background:
+    radial-gradient(circle at 50% 50%, var(--chip) 0 46%, transparent 47%),
+    conic-gradient(from 0deg, var(--chip-ring) 0 10%, transparent 10% 20%, var(--chip-ring) 20% 30%, transparent 30% 40%, var(--chip-ring) 40% 50%, transparent 50% 60%, var(--chip-ring) 60% 70%, transparent 70% 80%, var(--chip-ring) 80% 90%, transparent 90% 100%);
+  border:10px solid #0b2f22;
+  position:relative; overflow:hidden; cursor:pointer;
+  transition:transform .06s ease, box-shadow .15s ease, filter .15s ease;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.deckBox:hover{ transform:translateY(-2px); box-shadow:0 16px 36px rgba(0,0,0,.45) }
+.deckLabel{ text-align:center; color:#0b2f22 }
+.deckCount{ color:#134e4a; font-size:13px }
+.dead{ filter:grayscale(.95) brightness(.8); cursor:not-allowed }
+
+/* Card grid and card styling */
+.grid{
+  display:grid; gap:12px; min-height:240px;
+  grid-template-columns:repeat(auto-fill, minmax(118px, 1fr));
+}
+.card{
+  background:var(--card); color:var(--ink);
+  border-radius:12px; border:2px solid transparent;
+  height:170px; padding:10px;
+  display:grid; grid-template-rows: 1fr auto 1fr;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+  cursor:pointer; transition:transform .08s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.card:hover{ transform:translateY(-2px); box-shadow:0 12px 28px rgba(0,0,0,.28) }
+.picked{ border-color:var(--pick); box-shadow:0 0 0 4px rgba(96,165,250,.22), 0 12px 28px rgba(0,0,0,.28) }
+
+.pipTop,.pipBot{ font-weight:800; font-size:20px; display:flex; align-items:center; justify-content:space-between }
+.pipBot{ transform:rotate(180deg) }
+.pipMid{ place-self:center; font-size:40px }
+.red{ color:#b91c1c }
+.black{ color:#111827 }
+
+.foot{ margin-top:14px; color:var(--muted); font-size:12px }
+.kbd{
+  background:#08291f; border:1px solid #144f3c; padding:2px 6px; border-radius:6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color:#ccfbf1;
+}
+
+.sectionTitle{ font-size:13px; color:#bcd4ca; font-weight:700; letter-spacing:.3px; margin-bottom:8px }
+.badge{ background:#083422; border:1px solid #14532d; padding:2px 8px; border-radius:999px; font-size:12px; color:#a7f3d0 }
