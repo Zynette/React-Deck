@@ -1,20 +1,4 @@
 // StAuth10244: I Antonette Petallo, 000900501 certify that this material is my original work. No other person's work has been used without due acknowledgement. I have not made my work available to anyone else.
-/**
- * Assignment 3 — React Basics (Deck of Cards)
- * Author: Antonette Petallo
- *
- * Demo cues (why this meets the rubric):
- * - Function components + hooks (useState).                         ✅ state/props
- * - Stateless <Card/> gets suit/value via props only.               ✅ props-only card
- * - Click deck draws random card from 52-card deck until empty.     ✅ draw & empty state
- * - Deal 5 / Deal 7 return table to deck, then deal N face-up.      ✅ both buttons
- * - Reset returns table to deck; shows none.                        ✅ reset
- * - Click card = pick/unpick; click other = swap positions.         ✅ pick/swap
- * - Toss deletes the picked card entirely (not returned).           ✅ toss
- * - Regroup randomly shuffles current table order.                  ✅ regroup
- * - Wildcard adds a brand-new random card (duplicates allowed).     ✅ wildcard
- * - “No cards remaining” state disables deck click.                 ✅ empty deck UI
- */
 
 const { useState } = React;
 
@@ -27,7 +11,6 @@ const SUITS = [
 ];
 const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 
-/** Build a fresh 52-card deck. Pure function (does not mutate external state). */
 function createFreshDeck(){
   let id = 1;
   const cards = [];
@@ -39,14 +22,14 @@ function createFreshDeck(){
         suitSymbol: s.symbol,     // used for display
         color: s.color,           // 'red' | 'black' → used as CSS class
         rank: r,
-        label: `${r}${s.symbol}`, // human-friendly label if you need it
+        label: `${r}${s.symbol}`,
       });
     }
   }
   return cards;
 }
 
-/** Fisher–Yates shuffle — returns a new shuffled array (does not mutate input). */
+/** Fisher–Yates shuffle — returns a new shuffled array. */
 function shuffle(array){
   const a = array.slice();
   for(let i=a.length-1;i>0;i--){
